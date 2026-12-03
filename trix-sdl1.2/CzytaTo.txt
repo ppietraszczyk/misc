@@ -1,0 +1,3 @@
+Aplikacja pierwotnie napisana w DEV-C++ pod Windows XP
+
+Zbuduj przez 'make' i po prostu uruchom z bieżącego katalogu
