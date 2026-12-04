@@ -1,5 +1,5 @@
 #include <ncurses.h>
-#include <cmath>
+#include <math.h>
 #include <unistd.h>
 
 int main()
@@ -31,7 +31,7 @@ int main()
             int r = radius - layer;
             if (r * r - x * x < 0) continue;
 
-            int y = (int)std::sqrt(r * r - x * x);
+            int y = (int)sqrt((double)(r * r - x * x));
 
             int drawX = centerX + x;
             int drawY = centerY - y;

@@ -1,30 +1,29 @@
-CC = g++
+CXX = gcc
 
-# Flagi kompilacji (ostrzeżenia, standard języka)
-CFLAGS = -Wall -Wextra -std=c11
+CXXFLAGS = -Wall -Wextra
+LDFLAGS = -lncurses -lm
 
-# Zmień na -lncursesw jeśli używasz polskich znaków UTF-8
-LDFLAGS = -lncurses
+TARGET1 = tecza-sqrt
+TARGET2 = tecza-sin
 
-TARGET = tecza
+SRCS1 = tecza-sqrt.c
+OBJS1 = $(SRCS1:.c=.o)
 
-# Automatyczne wykrywanie wszystkich plików .c w bieżącym katalogu
-SRCS = $(wildcard *.C)
-OBJS = $(SRCS:.C=.o)
+SRCS2 = tecza-sin.c
+OBJS2 = $(SRCS2:.c=.o)
 
-# Domyślna reguła uruchamiana po wpisaniu "make"
-all: $(TARGET)
+all: $(TARGET1) $(TARGET2)
 
-# Linkowanie plików obiektowych w plik wykonywalny
-$(TARGET): $(OBJS)
-	$(CC) $(OBJS) -o $(TARGET) $(LDFLAGS)
+$(TARGET1): $(OBJS1)
+	$(CXX) $(OBJS1) -o $(TARGET1) $(LDFLAGS)
 
-# Kompilacja plików źródłowych do plików obiektowych
-%.o: %.c
-	$(CC) $(CFLAGS) -c $< -o $@
+$(TARGET2): $(OBJS2)
+	$(CXX) $(OBJS2) -o $(TARGET2) $(LDFLAGS)
 
-# Czyszczenie skompilowanych plików
+%.o: %.C
+	$(CXX) $(CXXFLAGS) -c $< -o $@
+
 clean:
-	rm -f $(OBJS) $(TARGET)
+	rm -f $(OBJS1) $(OBJS2) $(TARGET1) $(TARGET2)
 
 .PHONY: all clean

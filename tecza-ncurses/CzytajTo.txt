@@ -1,1 +1,0 @@
-﻿Mikro projekt na podstawie 'Cpp55' użytkownika Githuba Grzkas pochodzącego z https://github.com/grzkas/Misc. Przeportowane na NCurses
