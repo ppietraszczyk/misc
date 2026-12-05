@@ -77,7 +77,7 @@ int main() {
         }
     }
 
-    FILE *fp = fopen("tecza-stala-grubosc.ppm", "wb");
+    FILE *fp = fopen("tecza-sin-ppm-hue.ppm", "wb");
     if (fp == NULL) {
         perror("Nie można otworzyć pliku do zapisu");
         free(image);
@@ -90,6 +90,6 @@ int main() {
     fclose(fp);
     free(image);
 
-    printf("Wygenerowano plik tecza-stala-grubosc.ppm!\n");
+    printf("Wygenerowano plik tecza-sin-ppm-hue.ppm!\n");
     return 0;
 }
