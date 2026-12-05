@@ -36,7 +36,7 @@ $(TARGET4): $(OBJS4)
 	$(CC) $(OBJS4) -o $(TARGET4) $(LDFLAGS2)
 
 
-%.o: %.C
+%.o: %.c
 	$(CC) $(CFLAGS) -c $< -o $@
 
 clean:

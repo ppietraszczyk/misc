@@ -1,5 +1,6 @@
-//#include <ncurses.h>
-#include <ncurses/ncurses.h>
+#include <ncurses.h>
+//#include <ncurses/ncurses.h>
+//#include <ncursesw/ncurses.h>
 #include <math.h>
 #include <unistd.h>
 

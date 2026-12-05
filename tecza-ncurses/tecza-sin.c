@@ -1,7 +1,8 @@
-//#include <ncurses.h>
+#include <ncurses.h>
+//#include <ncurses/ncurses.h>
+//#include <ncursesw/ncurses.h>
 #include <math.h>
 #include <unistd.h>
-#include <ncurses/ncurses.h>
 
 #define PI 3.14159265358979323846
 

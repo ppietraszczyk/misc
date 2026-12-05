@@ -1,3 +1,8 @@
+# [0.261205-5]
+* Uwzględnienie ncursesw wywoływanej z PowerShell
+* Jednak próba uruchomienia programów z odniesieniem do ncurses, 
+kończy się niepowodzeniem
+
 # [0.261205-3]
 * Testy na MSYS 2.0
 
