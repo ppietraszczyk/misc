@@ -1,3 +1,9 @@
+# [0.261205-2]
+* Wersja hue
+
+# [0.261205-0]
+* Wersja z eksportem do ppm
+
 # [0.261204-4]
 * Przejście na ANSI C
 

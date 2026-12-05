@@ -6,3 +6,8 @@
 # tecza-sin.c
 * Rozwinięcie to zamiana 'sqrt' na funkcję 'sin', do obliczania wysokości tęczy.
 
+# tecza-sin-ppm.c
+* Wersja bez ncurses, z eksportem wyniku do pliku ppm.
+
+# tecza-sin-ppm-hue.c
+* Program iteruje po wszystkich pikselach obrazu, dodatkowo konwertuje odcienie z modelu HSV na RGB. Wynik eksportowany jest do pliku ppm.
