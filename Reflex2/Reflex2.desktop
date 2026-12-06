@@ -1,0 +1,15 @@
+#!/usr/bin/env xdg-open
+
+[Desktop Entry]
+Encoding=UTF-8
+Type=Application
+Categories=Science;
+
+Name=Reflex2
+
+Exec=/opt/pietraszczyk/reflex/Reflex2
+#Exec=gnome-terminal -e "bash -c 'gdb /opt/pietraszczyk/arkanoid/arkanoid;$SHELL'"
+Terminal=false
+Icon=/opt/pietraszczyk/reflex/about.png
+
+Name[pl_PL]=Reflex2
