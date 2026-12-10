@@ -242,6 +242,170 @@ void MainWindow::save_google()
 
 void MainWindow::print()
 {
+  HTML html;
+  int sum_answer = 0;
+  int sum_failstart = 0;
+  int sum_timeout = 0;
+  int n_average_answer = 0;
+  int n_average_failstart = 0;
+  int n_average_timeout = 0;
+
+  html.doctype();
+  html.open_html("pl-PL");
+  html.head();
+  html.open_body();
+  html.open_table();
+  html.row_name(name->text());
+  html.row_info();
+
+  int n = patient.size();
+  QLocale locale(QLocale::Polish); // Używamy polskiego formatowania
+
+  for (int i = 0; i < n; i++) {
+    int a, f, t;
+    patient.get_by_index(&a, &f, &t, i);
+
+    if (a != 0) n_average_answer++;
+    else if (f != 0) n_average_failstart++;
+    else if (t != 0) n_average_timeout++;
+
+    sum_answer += a;
+    sum_failstart += f;
+    sum_timeout += t;
+
+    QString sa, sf, st;
+
+    // Formatowanie liczb z przecinkiem
+    if (a != 0)
+      sa = locale.toString(a / 1000.0, 'f', 3);
+    else
+      sa = "";
+
+    if (f != 0)
+      sf = locale.toString(f / 1000.0, 'f', 3);
+    else
+      sf = "";
+
+    if (t != 0)
+      st = locale.toString(t / 1000.0, 'f', 3);
+    else
+      st = "";
+
+    html.row_data(sa, sf, st, i + 1); // Numeracja od 1
+  }
+
+
+  /*
+  for (int i = 0; i < n; i++) {
+    int a, f, t;
+    patient.get_by_index(&a, &f, &t, i);
+
+    if (a != 0) n_average_answer++;
+    else if (f != 0) n_average_failstart++;
+    else if (t != 0) n_average_timeout++;
+
+    sum_answer += a;
+    sum_failstart += f;
+    sum_timeout += t;
+
+    QString sa, sf, st;
+
+    // Formatowanie liczby a z przecinkiem
+    if (a != 0)
+      sa = locale.toString(a / 1000.0, 'f', 3);
+    else
+      sa = "";
+
+    // Formatowanie liczby f z przecinkiem
+    if (f != 0)
+      sf = locale.toString(f / 1000.0, 'f', 3);
+    else
+      sf = "";
+
+    // Formatowanie liczby t jako całkowita
+    if (t != 0)
+      st = locale.toString(t / 1000); // Liczba całkowita bez przecinka
+      else
+        st = "";
+
+    html.row_data(sa, sf, st, i + 1);
+  }
+*/
+  // Sumy ogólne
+  QString gen_answer, gen_failstart, gen_timeout;
+
+  if (sum_answer != 0)
+    gen_answer = locale.toString(sum_answer / 1000.0, 'f', 3);
+  else
+    gen_answer = "";
+
+  if (sum_failstart != 0)
+    gen_failstart = locale.toString(sum_failstart / 1000.0, 'f', 3);
+  else
+    gen_failstart = "";
+
+  if (sum_timeout != 0)
+    gen_timeout = locale.toString(sum_timeout / 1000.0, 'f', 3);
+  else
+    gen_timeout = "";
+
+  html.row_sum_generic(gen_answer, gen_failstart, gen_timeout);
+
+  // Średnie
+  QString av_answer, av_failstart, av_timeout;
+
+  if (n_average_answer != 0) {
+    int avg = sum_answer / n_average_answer;
+    av_answer = locale.toString(avg / 1000.0, 'f', 3);
+  } else {
+    av_answer = "";
+  }
+
+  if (n_average_failstart != 0) {
+    int avg = sum_failstart / n_average_failstart;
+    av_failstart = locale.toString(avg / 1000.0, 'f', 3);
+  } else {
+    av_failstart = "";
+  }
+
+  if (n_average_timeout != 0) {
+    int avg = sum_timeout / n_average_timeout;
+    av_timeout = locale.toString(avg / 1000.0, 'f', 3);
+  } else {
+    av_timeout = "";
+  }
+
+  html.row_average_generic(av_answer, av_failstart, av_timeout);
+
+  html.hand();
+  html.close_table();
+  html.close_body();
+  html.close_html();
+
+  QTextDocument doc;
+  QPrinter p(QPrinter::HighResolution);
+  p.setOutputFormat(QPrinter::NativeFormat);
+  QPrintDialog printDialog(&p);
+  if (printDialog.exec() == QDialog::Accepted) {
+    QSizeF paperSize;
+    paperSize.setWidth(html.width());
+    paperSize.setHeight(html.height());
+    doc.setPageSize(paperSize);
+
+    #if defined(Q_OS_WIN)
+    doc.setHtml(html.get());
+    #elif defined(Q_OS_LINUX)
+    doc.setHtml(html.get());
+    #endif
+
+    doc.print(&p);
+  }
+}
+
+/*
+
+void MainWindow::print()
+{
     //infoLabel->setText(tr("Invoked <b>File|Print</b>"));
     //patient.print();
     HTML html;
@@ -363,6 +527,9 @@ void MainWindow::print()
     }
 
 }
+*/
+
+
 
 void MainWindow::preference()
 {
@@ -493,6 +660,113 @@ void MainWindow::createMenus()
 
 }
 
+void MainWindow::to_html(bool google)
+{
+  HTML html;
+  html.doctype();
+  html.open_html("pl-PL");
+  html.head();
+  html.open_body();
+  html.open_table();
+  html.row_name(name->text());
+  html.row_info();
+
+  int n = patient.size();
+  for (int i = 0; i < n; i++) {
+    int a, f, t;
+    patient.get_by_index(&a, &f, &t, i);
+
+    QString sa, sf, st;
+
+    // Obsługa wartości a (część całkowita + przecinek + część dziesiętna)
+    if (a != 0) {
+      QLocale locale(QLocale::Polish); // lub inna lokalizacja
+      sa = locale.toString(a / 1000.0, 'f', 3); // np. 1234 -> "1,234"
+    } else {
+      sa = "";
+    }
+
+    // Obsługa wartości f (analogicznie)
+    if (f != 0) {
+      QLocale locale(QLocale::Polish);
+      sf = locale.toString(f / 1000.0, 'f', 3); // np. 5678 -> "5,678"
+    } else {
+      sf = "";
+    }
+
+    // Obsługa wartości t (jeśli to liczba całkowita)
+    if (t != 0) {
+      st = QString::number(t / 1000); // np. 1234 -> "1"
+    } else {
+      st = "";
+    }
+
+    html.row_data(sa, sf, st, i + 1);
+  }
+
+  html.row_sum(n, google);
+  html.row_average(n, google);
+
+  html.close_table();
+  html.close_body();
+  html.close_html();
+
+  html.print();
+
+  // Zapis do pliku
+  QString path;
+  char *HOME = getenv("HOME");
+  if (!HOME) {
+    QMessageBox::critical(this, "Błąd", "Brak zmiennej środowiskowej HOME!");
+    return;
+  }
+
+  QDate cdate = QDate::currentDate();
+  QTime ctime = QTime::currentTime();
+
+  QString stringhome(HOME);
+  QString slash = QDir::separator(); // ujednolicone średniki na Windows i Linux
+
+  #if defined(Q_OS_WIN)
+  path = stringhome + slash + name->text() + "-" + cdate.toString("yyyy-MM-dd")
+  + ".html";
+  #else
+  path = stringhome + slash + name->text() + "-" + cdate.toString("yyyy-MM-dd")
+  + "-" + ctime.toString("hh-mm-ss") + ".html";
+  #endif
+
+  QString fileName = QFileDialog::getSaveFileName(this,
+                                                  tr("Zapisz plik HTML"), path,
+                                                  tr("Pliki HTML (*.html);;Wszystkie pliki (*)"));
+
+  if (fileName.isEmpty())
+    return;
+
+  QFile file(fileName);
+  if (!file.open(QIODevice::WriteOnly | QIODevice::Text)) {
+    QMessageBox::information(this, tr("Nie można otworzyć pliku"),
+                             file.errorString());
+    return;
+  }
+
+  QTextStream out(&file);
+  out.setCodec("UTF-8");
+  out << html.get();
+  file.close();
+}
+
+
+
+
+
+
+
+
+
+
+
+
+/*
 //! [12]
 void MainWindow::to_html(bool google)
 {
@@ -600,3 +874,4 @@ void MainWindow::to_html(bool google)
     file.close();
   }
 }
+*/
