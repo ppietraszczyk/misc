@@ -7,9 +7,9 @@ Categories=Science;
 
 Name=Reflex2
 
-Exec=/opt/pietraszczyk/reflex/Reflex2
+Exec=/opt/pietraszczyk/reflex2/reflex2
 #Exec=gnome-terminal -e "bash -c 'gdb /opt/pietraszczyk/arkanoid/arkanoid;$SHELL'"
 Terminal=false
-Icon=/opt/pietraszczyk/reflex/about.png
+Icon=/opt/pietraszczyk/reflex2/about.png
 
 Name[pl_PL]=Reflex2

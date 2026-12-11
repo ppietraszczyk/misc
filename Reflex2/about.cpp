@@ -20,7 +20,7 @@ DialogAbout::DialogAbout(QWidget *parent):
     url = R"(about.png)";
     #elif LINUX
     //dir.setCurrent("/opt/pietraszczyk/reflex2");
-    dir.setCurrent("/usr/share/reflex2");
+    dir.setCurrent("/opt/pietraszczyk/reflex2");
 
     url=dir.currentPath();
     url += "/about.png";
@@ -29,7 +29,7 @@ DialogAbout::DialogAbout(QWidget *parent):
     QPixmap img(url);
     QLabel *p = new QLabel(this);
     p->setPixmap(img);
-    QLabel *l0 = new QLabel("Reflex 2 - 20210731-4", this);
+    QLabel *l0 = new QLabel("Reflex 2 - 20261211-0", this);
     QLabel *l1 = new QLabel("Lipiec 2021", this);
     QLabel *l2 = new QLabel("Przemysław R. Pietraszczyk", this);
     QLabel *l3 = new QLabel("Licencja: GPL", this);

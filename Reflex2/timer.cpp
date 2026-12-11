@@ -30,7 +30,7 @@ MessageTimer::MessageTimer(QLabel *infoLabel, QPushButton *button, Message *m, P
     wav += "\\wav\\start.wav";
     #elif LINUX
     //dir.setCurrent("/opt/pietraszczyk/reflex2");
-    dir.setCurrent("/usr/share/reflex2");
+    dir.setCurrent("/opt/pietraszczyk/reflex2");
 
     QString wav(dir.absolutePath());
     wav += "/wav/start.wav";

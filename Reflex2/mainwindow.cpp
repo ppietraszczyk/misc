@@ -32,7 +32,7 @@ MainWindow::MainWindow():m_gamepad(0)
     setWindowIcon(QIcon("about.png"));
     #elif LINUX
     //setWindowIcon(QIcon("./about.png"));
-    setWindowIcon(QIcon("/usr/share/reflex2/about.png"));
+    setWindowIcon(QIcon("/opt/pietraszczyk/reflex2/about.png"));
     #endif
     dialogAbout = new DialogAbout();
     messageWindow = new Message(this);
@@ -135,7 +135,7 @@ MainWindow::MainWindow():m_gamepad(0)
     wav += "\\wav\\failstart.wav";
     #elif LINUX
     //dir.setCurrent("/opt/pietraszczyk/reflex2");
-    dir.setCurrent("/usr/share/reflex2");
+    dir.setCurrent("/opt/pietraszczyk/reflex2");
 
     QString wav(dir.absolutePath());
     wav += "/wav/failstart.wav";

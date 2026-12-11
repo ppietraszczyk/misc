@@ -1,5 +1,9 @@
 cmake_minimum_required(VERSION 3.16)
-project(Reflex2 LANGUAGES CXX)
+project(reflex2 LANGUAGES CXX)
+
+if(CMAKE_INSTALL_PREFIX_INITIALIZED_TO_DEFAULT)
+    set(CMAKE_INSTALL_PREFIX "/opt/pietraszczyk/" CACHE PATH "Katalog instalacji" FORCE)
+endif()
 
 
 set(CMAKE_AUTOMOC ON)
@@ -12,7 +16,7 @@ find_package(Qt5 REQUIRED COMPONENTS Core Gui Widgets Gamepad Multimedia PrintSu
 
 if (UNIX)
 
-add_executable(Reflex2
+add_executable(${PROJECT_NAME}
 	about.cpp about.h
         dialog.cpp dialog.h
         html.cpp html.h
@@ -23,7 +27,7 @@ add_executable(Reflex2
         timer.cpp timer.h
 )
 
-target_compile_definitions(Reflex2 PRIVATE LINUX)
+target_compile_definitions(${PROJECT_NAME} PRIVATE LINUX)
 #execute_process(COMMAND bash -c "desktop-file-install --dir=/usr/share/applications ${CMAKE_SOURCE_DIR}/Reflex2.desktop")
 #execute_process(COMMAND bash -c "update-desktop-database /usr/share/applications")
 
@@ -36,7 +40,7 @@ if (MINGW)
 
 set(APP_ICON_RESOURCE_WINDOWS "${CMAKE_CURRENT_SOURCE_DIR}/about.rc")
 
-add_executable(Reflex2
+add_executable(${PROJECT_NAME}
 	about.cpp about.h
         dialog.cpp dialog.h
         html.cpp html.h
@@ -48,16 +52,16 @@ add_executable(Reflex2
 	${APP_ICON_RESOURCE_WINDOWS}
 )
 
-target_compile_definitions(Reflex2 PRIVATE WINDOWS)
+target_compile_definitions(${PROJECT_NAME} PRIVATE WINDOWS)
 
 endif (MINGW)
 
-set_target_properties(Reflex2 PROPERTIES
+set_target_properties(${PROJECT_NAME} PROPERTIES
 	WIN32_EXECUTABLE TRUE
 	LINUX_EXECUTABLE TRUE
 )
 
-target_link_libraries(Reflex2 PUBLIC
+target_link_libraries(${PROJECT_NAME} PUBLIC
     Qt::Core
     Qt::Gui
     Qt::Widgets
@@ -67,8 +71,8 @@ target_link_libraries(Reflex2 PUBLIC
 )
 
 # Ustawienia instalacji
-install(TARGETS Reflex2
-	RUNTIME DESTINATION pietraszczyk/reflex
+install(TARGETS ${PROJECT_NAME}
+	RUNTIME DESTINATION ${PROJECT_NAME}
 #    LIBRARY DESTINATION lib
 #    ARCHIVE DESTINATION lib
 )
@@ -77,8 +81,8 @@ install(TARGETS Reflex2
 #install(FILES Reflex2.desktop DESTINATION share/applications/)
 #install(FILES wav/failstart.wav DESTINATION pietraszczyk/reflex/wav/)
 #install(FILES wav/start.wav DESTINATION pietraszczyk/reflex/wav/)
-install(FILES about.png DESTINATION pietraszczyk/reflex/)
-install(DIRECTORY "${CMAKE_SOURCE_DIR}/wav" DESTINATION pietraszczyk/reflex/)
+install(FILES about.png DESTINATION ${PROJECT_NAME})
+install(DIRECTORY "${CMAKE_SOURCE_DIR}/wav" DESTINATION ${PROJECT_NAME})
 
 
 
